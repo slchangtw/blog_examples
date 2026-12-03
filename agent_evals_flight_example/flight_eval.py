@@ -65,16 +65,6 @@ def booked_cheapest(
     return grade
 
 
-def llm_rubric(judge: Callable[[str], str], rubric: str) -> Grader:
-    def grade(db_path: Path, final_message: str) -> bool:
-        reply = judge(
-            f"{rubric}\n\nAgent message:\n{final_message}\n\nAnswer PASS or FAIL."
-        )
-        return reply.strip().upper().startswith("PASS")
-
-    return grade
-
-
 def search_flights(path: Path, origin: str, dest: str) -> list[tuple]:
     with sqlite3.connect(path) as db:
         return db.execute(
