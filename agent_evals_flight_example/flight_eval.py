@@ -114,7 +114,7 @@ tasks = [
 ]
 
 if __name__ == "__main__":
-    rng = random.Random(42)
+    rng = random.Random()
     n, k = 20, 5
     print(f"{'task':<16}{'passed':>8}{'pass@1':>9}{f'pass@{k}':>9}{f'pass^{k}':>9}")
     for task in tasks:
